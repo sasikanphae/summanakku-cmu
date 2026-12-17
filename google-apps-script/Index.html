@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>พาสปอร์ต 5 ซุ้มการเรียนรู้</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@500;600;700&family=Sarabun:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f8f3fa,#1a1220);--card:light-dark(#ffffff,#251a2e);--ink:light-dark(#2a1a22,#f3ecf6);--mute:light-dark(#6e5a70,#b9a6c2);--line:light-dark(#e6d8ec,#45334f);--navy:#a8361b;--kku2:#7c2310;--cmu:#9e76b4;--cmu2:#5f3f78;--sun:#ffd23f;--ok:#15803d;--bad:#c0262d;
+--b1:#2563eb;--b2:#16a34a;--b3:#7c3aed;--b4:#0d9488;--b5:#a21caf}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,"Noto Sans Thai",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,.f{font-family:'Noto Sans Thai Looped',Sarabun,sans-serif;font-weight:600;line-height:1.2;margin:0}
+h1{font-size:clamp(26px,5vw,42px)}h2{font-size:clamp(22px,3.6vw,30px)}h3{font-size:20px}
+p{margin:.4em 0}
+header{background:linear-gradient(120deg,#b63e1f,var(--kku2));color:#fff;padding:22px 16px 0}
+.wrap{max-width:1180px;margin:0 auto}
+.hd{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.hd p{color:#f6ddd3;margin:6px 0 0;max-width:60ch}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 16px 'Noto Sans Thai Looped',sans-serif;color:#fff;border:2px solid #ffffff55}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:18px}
+nav a{flex:none;color:#fbe6de;text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font:500 16px 'Noto Sans Thai Looped',sans-serif}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+main{padding:22px 16px 60px}
+section[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.grid{display:grid;gap:16px}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:light-dark(#fdfbfe,#1d1424);color:var(--ink);min-height:46px}
+textarea{min-height:70px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button{font:500 16px 'Noto Sans Thai Looped',Sarabun,sans-serif;min-height:46px;padding:10px 18px;border-radius:12px;border:0;background:var(--navy);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button.warn{background:var(--bad)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.row>*{flex:1 1 160px}
+.row>button{flex:0 0 auto}
+.booths{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.booths button{background:var(--card);color:var(--ink);border:2px solid var(--line);padding:10px 6px;display:grid;gap:2px;justify-items:center;line-height:1.2;font-size:14px}
+.booths button b{font-size:22px;color:var(--c)}
+.booths button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.booths button[aria-pressed=true] b{color:#fff}
+@media(max-width:560px){.booths button small{display:none}}
+.big{font:600 clamp(40px,9vw,64px)/1 'Noto Sans Thai Looped',sans-serif;letter-spacing:.04em}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 14px 'Noto Sans Thai Looped',sans-serif;border:2px dashed var(--line);color:var(--mute)}
+.dot.on{background:var(--c);border:2px solid var(--c);color:#fff}
+.dot.half{border:2px solid var(--c);color:var(--c)}
+.act{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.act.done{border-color:var(--ok);background:light-dark(#f0fbf3,#0f2a1d)}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:light-dark(#efe6f5,#3a2a47);color:var(--mute)}
+.tag.req{background:var(--sun);color:#3b2a00}
+.okmsg{color:var(--ok);font-weight:700}.err{color:var(--bad);font-weight:700}
+.mute{color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.stat .n{font:600 44px/1 'Noto Sans Thai Looped',sans-serif}
+.stat.hi{background:linear-gradient(150deg,var(--cmu),var(--cmu2));color:#fff;border-color:var(--cmu2)}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:8px 0}
+.bar i{display:block;height:22px;border-radius:8px;background:var(--c)}
+.bar .t{background:light-dark(#efe6f5,#33253f);border-radius:8px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font:500 15px 'Noto Sans Thai Looped',sans-serif;color:var(--mute)}
+.stage{background:linear-gradient(150deg,var(--cmu),var(--cmu2));color:#fff;border-radius:22px;padding:28px 18px;text-align:center;min-height:250px;display:grid;place-items:center;align-content:center;gap:8px}
+.stage .big{color:var(--sun)}
+.stage .nm{font:500 clamp(22px,4vw,34px) 'Noto Sans Thai Looped',sans-serif}
+.list{list-style:none;padding:0;margin:8px 0 0}
+.list li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.gb{border-top:8px solid var(--c)}
+.gb h3{color:var(--c)}
+.gb ol{padding-inline-start:1.3em;margin:.4em 0}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:s}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 14px 58px;position:relative}
+.flow div::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--cmu2);color:#fff;display:grid;place-items:center;font:600 16px 'Noto Sans Thai Looped',sans-serif}
+.note{background:light-dark(#fff8db,#2d2709);border:1px solid light-dark(#f2d76b,#5a4b10);border-radius:14px;padding:12px 14px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:400;margin:10px 0}
+.chk input{width:22px;height:22px;min-height:0;flex:none}
+fieldset{border:0;padding:0;margin:12px 0 0}legend{font-weight:600;padding:0}
+.sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.pick{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:12px;border:1.5px dashed var(--line);cursor:pointer;font-weight:600;margin:6px 0}
+.sr:focus-visible+.pick{outline:3px solid var(--sun)}
+img.ph{display:block;max-width:100%;max-height:260px;border-radius:12px;margin:8px 0}
+.fb{align-items:flex-start!important;justify-content:flex-start!important;flex-wrap:nowrap!important;border-inline-start:5px solid var(--c);padding-inline-start:10px!important}
+.fb img,.fb .noimg{width:84px;height:84px;object-fit:cover;border-radius:10px;flex:none;display:grid;place-items:center;background:light-dark(#efe6f5,#3a2a47)}
+.fb p{margin:.2em 0;font-size:15px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+.me-tab{margin-inline-start:auto;background:#ffffff22}
+body.kiosk nav,body.kiosk .kiosk-hint,body.kiosk .s-only,body:not(.kiosk) .k-only{display:none}body.kiosk header{padding-bottom:22px}
+.me-top{display:grid;gap:16px;align-items:start}@media(min-width:860px){.me-top{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.me-in{font:600 32px 'Noto Sans Thai Looped',sans-serif;letter-spacing:.08em;min-height:64px}
+.how{border-top:8px solid var(--cmu)}.how h3{color:var(--cmu2)}
+.steps{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;counter-reset:k}
+.steps li{background:light-dark(#f4edf8,#33253f);border-radius:12px;padding:10px 10px 10px 44px;position:relative;font-weight:600}
+.steps li::before{counter-increment:k;content:counter(k);position:absolute;left:10px;top:9px;width:26px;height:26px;border-radius:50%;background:var(--cmu);color:#fff;display:grid;place-items:center;font:600 14px 'Noto Sans Thai Looped',sans-serif}
+.gain{margin:4px 0 0}.gain b{color:var(--navy)}
+.me-card{margin-top:18px;display:grid;gap:16px}@media(min-width:860px){.me-card{grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr)}}
+.tix{background:linear-gradient(150deg,var(--cmu),var(--cmu2));color:#fff;border-radius:22px;padding:22px;display:grid;align-content:center;gap:4px}
+.tix .n{font:700 clamp(64px,14vw,110px)/1 'Noto Sans Thai Looped',sans-serif;color:#fff}
+.tix .hi{color:#f1e8f7}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.tile{background:var(--card);border:1.5px solid var(--line);border-top:7px solid var(--c);border-radius:16px;padding:12px 14px}
+.tile.ok{background:light-dark(#f2fbf4,#16291d);border-color:var(--ok);border-top-color:var(--c)}
+.tile b{display:block;color:var(--c);font-family:'Noto Sans Thai Looped',sans-serif}
+.tile .st{font-weight:700;margin-top:4px}.tile.ok .st{color:var(--ok)}.tile:not(.ok) .st{color:var(--mute)}
+.won{background:var(--sun);color:#2c2100;border-radius:16px;padding:14px 16px;font:600 20px 'Noto Sans Thai Looped',sans-serif}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="hd">
+   <div>
+    <h1>พาสปอร์ต 5 ซุ้มการเรียนรู้</h1>
+    <p class="s-only">เจ้าหน้าที่ซุ้มบันทึกว่าใครมาจริง ทำกิจกรรมอะไร ได้ผลงานอะไร ผ่าน 1 ซุ้ม = 1 สิทธิ์ลุ้นรางวัลท้ายงาน</p>
+    <p class="k-only">ทำกิจกรรม ถ่ายภาพ และส่งความรู้กับข้อเสนอแนะในแต่ละซุ้ม ซุ้มละ 1 สิทธิ์ลุ้นรางวัลท้ายงาน</p>
+   </div>
+   <div style="display:grid;gap:10px;justify-items:end">
+   <button id="logout" class="ghost" type="button" hidden style="color:#fff;border-color:#ffffff66;min-height:40px;padding:6px 14px">ออกจากระบบเจ้าหน้าที่</button>
+   <div class="chips" aria-hidden="true">
+    <span style="background:var(--b1)">1</span><span style="background:var(--b2)">2</span><span style="background:var(--b3)">3</span><span style="background:var(--b4)">4</span><span style="background:var(--b5)">5</span>
+   </div>
+   </div>
+  </div>
+  <nav aria-label="เมนู">
+   <a href="#stamp">เช็กซุ้ม</a>
+   <a href="#register">ลงทะเบียน</a>
+   <a href="#board">ภาพรวม</a>
+   <a href="#draw">สุ่มรางวัล</a>
+   <a href="#guide">คู่มือกิจกรรมซุ้ม</a>
+   <a href="#me" class="me-tab">หน้าผู้เข้าร่วม</a>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+ <p id="conn" class="note" hidden></p>
+
+ <!-- LOGIN -->
+ <section id="login" hidden>
+  <form class="card" id="loginForm" style="max-width:520px;margin:10px auto;border-top:8px solid var(--navy)">
+   <h2>สำหรับเจ้าหน้าที่</h2>
+   <p class="mute">ใส่รหัสเจ้าหน้าที่ที่ผู้จัดแจ้งไว้ ผู้เข้าร่วมไม่ต้องเข้าสู่ระบบ ให้ใช้แท็บ "หน้าผู้เข้าร่วม"</p>
+   <label for="sname">ชื่อเจ้าหน้าที่ / ชื่อซุ้ม</label><input id="sname" autocomplete="off" placeholder="เช่น ฝน ซุ้ม 2">
+   <label for="spin">รหัสเจ้าหน้าที่</label><input id="spin" type="password" autocomplete="off">
+   <button type="submit" style="margin-top:14px;width:100%">เข้าสู่ระบบ</button>
+   <p id="loginMsg" role="status"></p>
+  </form>
+ </section>
+
+ <!-- STAMP -->
+ <section id="v-stamp">
+  <h2>เช็กซุ้ม</h2>
+  <p class="mute">เลือกซุ้มของคุณครั้งเดียว ระบบจะจำไว้ในเครื่องนี้ จากนั้นกรอกเลขบนพาสปอร์ตของผู้เข้าร่วม</p>
+  <div class="booths" id="boothPick" role="group" aria-label="เลือกซุ้ม"></div>
+  <div class="grid two" style="margin-top:16px">
+   <div class="card">
+    <form id="findForm" class="row">
+     <div><label for="code">เลขพาสปอร์ต</label><input id="code" inputmode="numeric" autocomplete="off" placeholder="เช่น 007"></div>
+     <button type="submit">ค้นหา</button>
+    </form>
+    <div id="who"></div>
+   </div>
+   <div class="card">
+    <h3 id="recentTitle">เช็กล่าสุดที่ซุ้มนี้</h3>
+    <ul class="list" id="recent"></ul>
+   </div>
+  </div>
+ </section>
+
+ <!-- REGISTER -->
+ <section id="v-register" hidden>
+  <h2>ลงทะเบียนผู้เข้าร่วม</h2>
+  <p class="mute">ให้ผู้เข้าร่วมรับบัตรพาสปอร์ตกระดาษ แล้วกรอกเลขบนบัตรลงช่องด้านล่าง (ระบบเสนอเลขถัดไปให้)</p>
+  <div class="grid two">
+   <form class="card" id="regForm">
+    <label for="rname">ชื่อ–นามสกุล</label><input id="rname" required autocomplete="off">
+    <label for="rorg">สังกัด / มหาวิทยาลัย</label><input id="rorg" autocomplete="off">
+    <label for="rcode">เลขพาสปอร์ต</label><input id="rcode" inputmode="numeric" autocomplete="off">
+    <p class="mute" style="font-size:14px">ว่างไว้ได้ ระบบจะใช้เลขถัดไปที่ยังไม่มีคนใช้</p>
+    <button type="submit" style="margin-top:8px;width:100%">ลงทะเบียน</button>
+    <div id="regMsg" style="margin-top:12px"></div>
+   </form>
+   <div class="card"><h3>ลงทะเบียนล่าสุด</h3><ul class="list" id="regList"></ul></div>
+  </div>
+ </section>
+
+ <!-- BOARD -->
+ <section id="v-board" hidden>
+  <h2 id="boardTitle">ภาพรวม</h2>
+  <div class="stats" id="stats" style="margin-top:14px"></div>
+  <div class="grid two" style="margin-top:16px">
+   <div class="card"><h3>จำนวนคนที่เช็กแต่ละซุ้ม</h3><div id="bars"></div></div>
+   <div class="card">
+    <h3>ค้นหาผู้เข้าร่วม</h3>
+    <label for="q">ชื่อ สังกัด หรือเลขพาสปอร์ต</label><input id="q" type="search" autocomplete="off">
+    <label for="flt">แสดง</label>
+    <select id="flt"><option value="all">ทุกคน</option><option value="any">มีสิทธิ์ลุ้นรางวัล</option><option value="done">ครบ 5 ซุ้ม</option><option value="none">ยังไม่เข้าซุ้ม</option></select>
+   </div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="scroll"><table class="stack" id="ptable"><thead><tr><th>เลข</th><th>ชื่อ</th><th>สังกัด</th><th>ซุ้มที่ผ่าน</th><th>สิทธิ์</th></tr></thead><tbody></tbody></table></div></div>
+  <div class="card" style="margin-top:16px">
+   <h3>ความรู้ที่ได้รับและข้อเสนอแนะ</h3>
+   <div class="row"><div><label for="fbBooth">ซุ้ม</label><select id="fbBooth"><option value="0">ทุกซุ้ม</option><option value="1">ซุ้ม 1</option><option value="2">ซุ้ม 2</option><option value="3">ซุ้ม 3</option><option value="4">ซุ้ม 4</option><option value="5">ซุ้ม 5</option></select></div><p class="mute" style="font-size:14px;flex:2 1 220px;align-self:center">ข้อมูลทั้งหมดอยู่ใน Google Sheet แท็บ "การเช็กซุ้ม" ภาพอยู่ใน Google Drive</p></div>
+   <p class="mute" id="fbCount" style="font-size:14px"></p><ul class="list" id="fbList"></ul>
+  </div>
+ </section>
+
+ <!-- DRAW -->
+ <section id="v-draw" hidden>
+  <h2>สุ่มรางวัล</h2>
+  <div class="grid two" style="margin-top:14px">
+   <div>
+    <div class="stage" id="stage" aria-live="polite"><div class="mute" style="color:#f1e8f7">กดปุ่มสุ่มเพื่อเริ่ม</div></div>
+    <div class="card" style="margin-top:14px">
+     <div class="row">
+      <div><label for="prize">ชื่อรางวัล</label><input id="prize" placeholder="เช่น รางวัลที่ 1 บัตรของขวัญ" autocomplete="off"></div>
+      <button id="drawBtn" type="button">สุ่มเลย</button>
+     </div>
+     <p class="mute" id="pool" style="font-size:15px"></p>
+    </div>
+   </div>
+   <div class="card"><h3>ผู้โชคดี</h3><p class="mute" style="font-size:15px">ถ้าผู้โชคดีไม่อยู่ในงาน กด "สละสิทธิ์" แล้วสุ่มใหม่ได้ คนที่ได้รางวัลแล้วจะไม่ถูกสุ่มซ้ำ</p><ul class="list" id="winners"></ul></div>
+  </div>
+ </section>
+
+ <!-- PARTICIPANT -->
+ <section id="v-me" hidden>
+  <div class="me-top">
+   <div>
+    <h2>เช็กสิทธิ์ของฉัน</h2>
+    <p class="mute">กรอกเลขบนบัตรพาสปอร์ต เพื่อดูว่าผ่านซุ้มไหนแล้ว และมีสิทธิ์ลุ้นรางวัลกี่สิทธิ์</p>
+    <form id="meForm" class="row" style="margin-top:10px">
+     <div><label for="meCode">เลขพาสปอร์ตของฉัน</label><input id="meCode" class="me-in" inputmode="numeric" autocomplete="off" placeholder="เช่น 007"></div>
+     <button type="submit">ดูสิทธิ์ของฉัน</button>
+    </form>
+   </div>
+   <div class="card how">
+    <h3>ได้สิทธิ์อย่างไร</h3>
+    <ol class="steps"><li>ทำกิจกรรมในซุ้ม</li><li>ถ่ายภาพในซุ้ม</li><li>เขียนความรู้ที่ได้รับ</li><li>ให้ข้อเสนอแนะ</li></ol>
+    <p class="gain">ครบ 4 ข้อ = <b>1 สิทธิ์</b> ต่อ 1 ซุ้ม · สูงสุด 5 สิทธิ์</p>
+   </div>
+  </div>
+  <div id="meOut" aria-live="polite"></div>
+  <p class="mute kiosk-hint" style="font-size:14px;margin-top:18px">วางแท็บเล็ตไว้ให้ผู้เข้าร่วมใช้: เปิดลิงก์ <b id="kioskUrl" style="overflow-wrap:anywhere"></b> หน้าจอจะซ่อนเมนูของเจ้าหน้าที่ และล้างข้อมูลเองหลังไม่มีคนใช้ 40 วินาที</p>
+ </section>
+
+ <!-- GUIDE -->
+ <section id="v-guide" hidden>
+  <h2>ลำดับกิจกรรมในวันงาน</h2>
+  <div class="flow" style="margin-top:14px">
+   <div><b class="f">ลงทะเบียน</b><br>รับบัตรพาสปอร์ตที่มีเลขประจำตัว เจ้าหน้าที่บันทึกชื่อและสังกัด</div>
+   <div><b class="f">เข้าซุ้มตามลำดับไหนก็ได้</b><br>ทำกิจกรรมของซุ้มประมาณ 7–10 นาที แล้วถ่ายภาพในซุ้ม</div>
+   <div><b class="f">ส่งความรู้และข้อเสนอแนะ</b><br>เจ้าหน้าที่กรอกเลขพาสปอร์ต แนบภาพ ให้ผู้เข้าร่วมพิมพ์ความรู้ที่ได้รับและข้อเสนอแนะ แล้วกดยืนยันและปั๊มตราบนบัตร</div>
+   <div><b class="f">ยิ่งเข้ามาก ยิ่งมีสิทธิ์มาก</b><br>ผ่าน 1 ซุ้มได้ 1 สิทธิ์ ผ่าน 5 ซุ้มได้ 5 สิทธิ์ ระบบนับให้เอง</div>
+   <div><b class="f">สุ่มรางวัล</b><br>เปิดแท็บสุ่มรางวัลขึ้นจอใหญ่ แล้วสุ่มทีละรางวัล</div>
+  </div>
+  <p class="note" style="margin-top:16px"><b>ทำไมถึงเชื่อได้ว่ามาจริง:</b> การเช็กซุ้มทำได้จากเครื่องของเจ้าหน้าที่เท่านั้น และต้องมีครบ 4 อย่าง ได้แก่ กิจกรรมที่ทำ ภาพถ่ายในซุ้ม ความรู้ที่ได้รับ และข้อเสนอแนะ ระบบเก็บด้วยว่าใครเช็กและเช็กเวลาไหน</p>
+  <h2 style="margin-top:28px">กิจกรรมในแต่ละซุ้ม</h2>
+  <div class="grid" id="guideCards" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))"></div>
+  <h2 style="margin-top:28px">ไอเดียเสริมให้งานสนุกขึ้น</h2>
+  <div class="grid" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+   <div class="card"><h3>คำลับ 5 ซุ้ม</h3><p>แต่ละซุ้มมอบคำลับ 1 คำ คือ <b>อ่านเป็น · คิดใหม่ · ตรองก่อน · แยกแยะ · กล้าแย้ง</b> ผู้เข้าร่วมเขียนคำครบ 5 คำบนบัตรแล้วอ่านออกเสียงตอนรับรางวัล</p></div>
+   <div class="card"><h3>กำแพง "เอาไปใช้ในห้องเรียน"</h3><p>ก่อนสุ่มรางวัล ให้ทุกคนเขียนโพสต์อิท 1 แผ่นว่าจะนำกิจกรรมซุ้มไหนไปใช้กับนักเรียนอย่างไร แล้วใช้เป็นหัวข้อเปิดวงเสวนา</p></div>
+   <div class="card"><h3>การ์ดนำกลับบ้าน</h3><p>แต่ละซุ้มแจกการ์ดเล็กสรุปขั้นตอนกิจกรรม พร้อมโจทย์ตัวอย่าง 3 ข้อ ผู้เข้าร่วมเก็บไปใช้สอนได้ทันที</p></div>
+   <div class="card"><h3>มุมถ่ายรูป</h3><p>ถ่ายรูปกับผลงานที่ซุ้ม 2 หรือกำแพงพาดหัวซุ้ม 1 เป็นหลักฐานเพิ่มเติม และใช้ทำสรุปงานได้</p></div>
+  </div>
+ </section>
+</main>
+
+<script>
+{
+const B=[
+ {n:1,c:'var(--b1)',t:'การอ่านและการเขียน',name:'อ่านสั้น เขียนคม',goal:'ฝึกจับใจความสำคัญและเขียนสื่อสารให้กระชับ',
+  mat:'การ์ดเรื่องสั้น/ข่าวสั้น 10 แบบ (ยาว 5–7 บรรทัด), โพสต์อิท, บอร์ด "กำแพงพาดหัว", บัตรคำที่มักเขียนผิด',
+  steps:['จับการ์ด 1 ใบ อ่านภายใน 1 นาที','ขีดเส้นใต้คำสำคัญ 3 คำ','เขียน "พาดหัว" สรุปเรื่องไม่เกิน 15 คำลงโพสต์อิท','ติดบนกำแพงพาดหัว แล้วเล่าให้เจ้าหน้าที่ฟังว่าทำไมเลือกคำนี้'],
+  acts:[{id:'b1m',req:1,t:'อ่านการ์ดแล้วเขียนพาดหัว',p:'พาดหัวที่เขียน'},{id:'b1x',t:'โบนัส: สะกดคำที่มักเขียนผิด 10 คำใน 1 นาที',p:'คะแนน เช่น 8/10'}]},
+ {n:2,c:'var(--b2)',t:'การคิดสร้างสรรค์',name:'ของธรรมดา ภารกิจไม่ธรรมดา',goal:'คิดได้หลากหลาย แล้วเปลี่ยนความคิดเป็นผลงานที่จับต้องได้',
+  mat:'กล่องวัสดุ (แก้วกระดาษ คลิป หนังยาง ไม้ไอศกรีม กระดาษสี เทปกาว), การ์ดโจทย์สถานการณ์ เช่น "ออกแบบที่คั่นหนังสือที่ช่วยให้เด็กจำคำศัพท์"',
+  steps:['จับการ์ดโจทย์ 1 ใบ','คิดไอเดียให้ได้มากที่สุดใน 2 นาที เน้นจำนวน ห้ามตัดสินว่าดีหรือไม่ดี','เลือก 1 ไอเดีย สร้างต้นแบบจากวัสดุ 3 ชิ้นภายใน 4 นาที','ตั้งชื่อผลงานและอธิบายใน 1 ประโยค'],
+  acts:[{id:'b2m',req:1,t:'คิดไอเดียแล้วสร้างต้นแบบ',p:'ชื่อผลงาน และจำนวนไอเดียที่คิดได้'},{id:'b2x',t:'โบนัส: ต่อเติมเส้นปริศนาเป็นภาพแล้วตั้งชื่อ',p:'ชื่อภาพ'}]},
+ {n:3,c:'var(--b3)',t:'การคิดอย่างมีวิจารณญาณ',name:'จริงหรือมั่ว? นักสืบข้อมูล',goal:'ตรวจสอบข้อเท็จจริงและหาหลักฐานก่อนเชื่อหรือก่อนแชร์',
+  mat:'การ์ดพาดหัวข่าว/โพสต์โซเชียล 12 ใบ (จริง ปลอม และจริงครึ่งเดียว), มือถือหรือแท็บเล็ตสำหรับค้นข้อมูล, ป้าย 3 ช่อง: จริง / ไม่จริง / ยังสรุปไม่ได้',
+  steps:['รับการ์ด 3 ใบ','ตรวจด้วยคำถาม: ใครพูด เมื่อไร ที่ไหน มีหลักฐานอะไร','วางการ์ดลงช่องพร้อมเหตุผลสั้น ๆ 1 ประโยค','เจ้าหน้าที่เฉลย แล้วชวนคุยถึงข้อดีและข้อเสียของการแชร์ต่อ'],
+  acts:[{id:'b3m',req:1,t:'ตรวจข่าว 3 ใบพร้อมเหตุผล',p:'คะแนน x/3 และเหตุผลที่ดีที่สุด'},{id:'b3x',t:'โบนัส: แยกข้อเท็จจริงกับความคิดเห็น 6 ประโยค',p:'คะแนน เช่น 5/6'}]},
+ {n:4,c:'var(--b4)',t:'การคิดวิเคราะห์',name:'อ่านเป็น คิดเป็น แก้ปัญหาเป็น',goal:'อ่านจับใจความ แยกเหตุและผล แล้วแก้ปัญหาอย่างมีเหตุผล',
+  mat:'กรณีศึกษาสั้นตัดเป็นแถบ 6 ชิ้น, แผ่นผังก้างปลา (ปัญหา–สาเหตุ), ปากกาเมจิก',
+  steps:['เรียงแถบเรื่องให้ถูกลำดับ','ระบุว่าใคร ทำอะไร และทำไม','เติมผังก้างปลา: ปัญหาหลักคืออะไร สาเหตุ 3 ข้อ','เสนอทางแก้ 1 ข้อพร้อมเหตุผล'],
+  acts:[{id:'b4m',req:1,t:'เรียงเรื่องและทำผังก้างปลา',p:'ปัญหาหลักที่ระบุ และทางแก้'},{id:'b4x',t:'โบนัส: ปริศนาตรรกะ 1 ข้อ',p:'คำตอบ'}]},
+ {n:5,c:'var(--b5)',t:'การคิดวิพากษ์',name:'ศาลความคิด',goal:'ตั้งคำถามให้ตรงประเด็น ชั่งน้ำหนักทางเลือก และตัดสินใจอย่างมีเหตุผล',
+  mat:'การ์ดสถานการณ์ เช่น "นักเรียนครึ่งห้องไม่ส่งงานอ่าน" หรือ "ข่าวลือเรื่องยกเลิกกีฬาสี", ข้อมูลประกอบที่บางชิ้นน่าเชื่อถือ บางชิ้นไม่, ตารางชั่งน้ำหนักทางเลือก',
+  steps:['จุดตั้งปัญหา: อ่านสถานการณ์ ตั้งคำถาม 3 ข้อ ตรวจว่าข้อมูลชิ้นไหนเชื่อได้ แล้วสรุปประเด็นปัญหาที่แท้จริง 1 ข้อ','จุดแก้ไขปัญหา: เสนอทางเลือก 2 ทาง กรอกข้อดี ข้อเสีย ผลกระทบ และความเป็นไปได้ (1–5)','เจ้าหน้าที่รับบท "ฝ่ายค้าน" แย้ง 1 ข้อ ผู้เข้าร่วมโต้กลับ','ตัดสินใจเลือก 1 ทางพร้อมเหตุผล'],
+  acts:[{id:'b5a',req:1,t:'กลุ่มตั้งปัญหา: สรุปประเด็นปัญหา',p:'ประเด็นปัญหาที่ตั้ง'},{id:'b5b',req:1,t:'กลุ่มแก้ไขปัญหา: เลือกทางแก้',p:'ทางเลือกที่ตัดสินใจ และเหตุผล'}]}
+];
+const ACT={};B.forEach(b=>b.acts.forEach(a=>ACT[a.id]={...a,b:b.n}));
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=s=>{s=String(s||'').replace(/\D/g,'');return s?s.padStart(3,'0'):''};
+const tm=t=>new Date(t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const BOOT={view:'<?= view ?>',url:'<?= url ?>'};
+let P={},S={},W={},booth=+store.get('booth')||1,cur='',loaded=false,pin=store.get('pin')||'',me=store.get('staff')||'',authed=false,busy=0;
+const kiosk=BOOT.view==='kiosk';
+const call=(fn,...a)=>new Promise((res,rej)=>{const r=window.google?.script?.run;if(!r)return rej(new Error('ต้องเปิดหน้านี้ผ่านลิงก์ของ Google Apps Script'));busy++;r.withSuccessHandler(v=>{busy--;res(v)}).withFailureHandler(e=>{busy--;rej(e)})[fn](...a)});
+const errMsg=e=>String(e?.message||e||'เกิดข้อผิดพลาด').replace(/^(Exception|Error):\s*/,'');
+function setData(d){if(!d)return;P=d.P||{};S=d.S||{};W=d.W||{};loaded=true;all()}
+
+/* ---------- routing ---------- */
+const views=['stamp','register','board','draw','guide','me'];
+let view=kiosk?'me':views.includes(BOOT.view)?BOOT.view:'stamp';
+function route(){document.body.classList.toggle('kiosk',kiosk);const lock=view!=='me'&&!authed;$('login').hidden=!lock;$('logout').hidden=!authed||kiosk;
+ views.forEach(x=>$('v-'+x).hidden=lock||x!==view);document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+view))}
+document.querySelector('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();view=a.getAttribute('href').slice(1);route();scrollTo(0,0)});
+$('kioskUrl').textContent=BOOT.url?BOOT.url+'?view=kiosk':'(ลิงก์เว็บแอป)?view=kiosk';
+
+/* ---------- login ---------- */
+$('sname').value=me;
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const m=$('loginMsg'),p=$('spin').value.trim(),n=$('sname').value.trim();
+ if(!n){m.className='err';m.textContent='กรอกชื่อเจ้าหน้าที่หรือชื่อซุ้มก่อน';return}
+ m.className='mute';m.textContent='กำลังตรวจรหัส…';
+ try{await call('staffLogin',p);pin=p;me=n;store.set('pin',p);store.set('staff',n);authed=true;m.textContent='';$('spin').value='';route();refresh()}
+ catch(err){m.className='err';m.textContent=errMsg(err)}});
+$('logout').addEventListener('click',()=>{authed=false;pin='';store.set('pin','');route()});
+function refresh(){if(!authed)return Promise.resolve();return call('getAll',pin).then(setData).catch(e=>{if(/รหัส/.test(errMsg(e))){authed=false;route()}})}
+setInterval(()=>{if(authed&&!document.hidden&&!busy)refresh()},8000);
+
+/* ---------- derived ---------- */
+const sk=(code,n)=>`${code}_b${n}`;
+function prog(code){const s=B.map(b=>S[sk(code,b.n)]||null);return {s,n:s.filter(Boolean).length}}
+const dots=s=>'<span class="dots">'+B.map((b,i)=>`<span class="dot ${s[i]?'on':''}" style="--c:${b.c}" title="ซุ้ม ${b.n}">${b.n}</span>`).join('')+'</span>';
+const did=u=>(String(u||'').match(/\/d\/([\w-]{10,})/)||[])[1];
+const purl=x=>{const i=did(x?.photo);return i?`https://drive.google.com/thumbnail?id=${encodeURIComponent(i)}&sz=w1000`:''};
+const plink=x=>{const i=did(x?.photo);return i?`https://drive.google.com/file/d/${encodeURIComponent(i)}/view`:''};
+
+/* ---------- booth picker ---------- */
+function renderPick(){$('boothPick').innerHTML=B.map(b=>`<button type="button" style="--c:${b.c}" data-b="${b.n}" aria-pressed="${b.n===booth}"><b>${b.n}</b><small>${esc(b.t)}</small></button>`).join('')}
+$('boothPick').addEventListener('click',e=>{const t=e.target.closest('[data-b]');if(!t)return;booth=+t.dataset.b;store.set('booth',booth);dirty=false;shot=null;renderPick();renderWho();renderRecent()});
+
+/* ---------- stamp ---------- */
+let dirty=false,shot=null;
+$('findForm').addEventListener('submit',e=>{e.preventDefault();cur=pad($('code').value);$('code').value=cur;dirty=false;shot=null;renderWho()});
+function renderWho(){
+ const w=$('who');if(!cur){w.innerHTML='<p class="mute" style="margin-top:14px">กรอกเลขบนพาสปอร์ตแล้วกดค้นหา</p>';return}
+ const p=P[cur];if(!p){w.innerHTML=`<p class="err" style="margin-top:14px">ไม่พบเลข ${esc(cur)} ${loaded?'ให้ผู้เข้าร่วมไปลงทะเบียนก่อน':'(กำลังโหลดข้อมูล)'}</p>`;return}
+ const g=prog(cur),b=B[booth-1],d=g.s[booth-1];
+ let h=`<div style="margin-top:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+  <div class="big">${esc(cur)}</div><div><div class="f" style="font-size:22px">${esc(p.name)}</div><div class="mute">${esc(p.org||'')}</div></div></div>
+  <p class="mute" style="font-size:15px">ถามชื่อผู้เข้าร่วมเพื่อยืนยันว่าตรงกับบัตรก่อนเช็กซุ้ม</p>
+  <div style="margin:8px 0">${dots(g.s)} <span class="mute">ผ่านแล้ว ${g.n} ซุ้ม = ${g.n} สิทธิ์ลุ้นรางวัล</span></div>
+  <h3 style="color:${b.c};margin-top:14px">ซุ้ม ${b.n} · ${esc(b.name)}</h3>`;
+ if(d){const u=purl(d);h+=`<div class="act done"><p class="okmsg">✓ เช็กซุ้มนี้แล้ว · ${tm(d.at)}${d.by?' โดย '+esc(d.by):''}</p>
+  ${u?`<a href="${esc(plink(d))}" target="_blank" rel="noopener"><img class="ph" src="${esc(u)}" alt="ภาพถ่ายในซุ้ม ${b.n} ของ ${esc(cur)}"></a>`:''}
+  <p><b>กิจกรรมที่ทำ:</b> ${esc(d.acts)}</p>
+  <p><b>ความรู้ที่ได้รับ:</b> ${esc(d.learn)}</p><p><b>ข้อเสนอแนะ:</b> ${esc(d.suggest)}</p>
+  <button type="button" class="ghost" data-undo="1">ยกเลิกการเช็กซุ้มนี้</button></div>`}
+ else h+=`<form class="act" id="stampForm" novalidate>
+  <p class="note" style="font-size:15px">ส่งเครื่องให้ผู้เข้าร่วมพิมพ์ความรู้และข้อเสนอแนะเองได้ แล้วเจ้าหน้าที่ตรวจและกดยืนยัน ต้องครบทั้ง 4 ข้อจึงจะเช็กซุ้มได้</p>
+  <fieldset><legend>1. กิจกรรมที่ทำในซุ้ม</legend>${b.acts.map(a=>`<label class="chk"><input type="checkbox" name="act" value="${a.id}"> ${esc(a.t)}</label>`).join('')}</fieldset>
+  <fieldset><legend>2. ภาพถ่ายในซุ้ม</legend><label class="pick" for="ph">📷 ถ่ายภาพ / เลือกภาพ</label><input id="ph" type="file" accept="image/*" capture="environment" class="sr"><div id="phPrev" class="mute">ยังไม่มีภาพ</div></fieldset>
+  <label for="learn">3. ความรู้ที่ได้รับจากซุ้มนี้</label><textarea id="learn"></textarea>
+  <label for="sug">4. ข้อเสนอแนะต่อซุ้ม</label><textarea id="sug"></textarea>
+  <button type="submit" style="margin-top:12px;width:100%;background:${b.c}">ยืนยันเช็กซุ้ม ${b.n}</button><p class="msg" id="smsg"></p></form>`;
+ w.innerHTML=h;
+ if(shot&&$('phPrev'))$('phPrev').innerHTML=`<img class="ph" src="${shot.url}" alt="ภาพที่เลือก">`;
+}
+async function shrink(f){try{const bm=await createImageBitmap(f),k=Math.min(1,1280/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||f),'image/jpeg',.82))}catch{return f}}
+const b64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)});
+$('who').addEventListener('input',()=>dirty=true);
+$('who').addEventListener('change',async e=>{if(e.target.id!=='ph')return;const f=e.target.files?.[0];if(!f)return;dirty=true;
+ if(shot)URL.revokeObjectURL(shot.url);const blob=await shrink(f);shot={blob,url:URL.createObjectURL(blob)};$('phPrev').innerHTML=`<img class="ph" src="${shot.url}" alt="ภาพที่เลือก">`});
+$('who').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('smsg'),btn=f.querySelector('button[type=submit]');
+ const acts=[...f.querySelectorAll('input[name=act]:checked')].map(x=>ACT[x.value].t),learn=$('learn').value.trim(),suggest=$('sug').value.trim();
+ const miss=[];if(!acts.length)miss.push('เลือกกิจกรรมที่ทำ');if(!shot)miss.push('ภาพถ่ายในซุ้ม');if(!learn)miss.push('ความรู้ที่ได้รับ');if(!suggest)miss.push('ข้อเสนอแนะ');
+ if(miss.length){m.className='msg err';m.textContent='ยังขาด: '+miss.join(', ');return}
+ btn.disabled=true;m.className='msg mute';m.textContent='กำลังอัปโหลดภาพและบันทึก…';
+ try{const d=await call('stamp',pin,{code:cur,booth,acts:acts.join(' / '),learn,suggest},await b64(shot.blob),me);dirty=false;shot=null;setData(d);renderWho()}
+ catch(err){btn.disabled=false;m.className='msg err';m.textContent='บันทึกไม่สำเร็จ: '+errMsg(err)}});
+$('who').addEventListener('click',async e=>{const u=e.target.closest('[data-undo]');if(!u)return;
+ if(u.dataset.sure!=='1'){u.dataset.sure='1';u.textContent='กดอีกครั้งเพื่อยืนยันการยกเลิก';u.classList.add('warn');return}
+ u.disabled=true;u.textContent='กำลังยกเลิก…';try{setData(await call('unstamp',pin,cur,booth));renderWho()}catch(err){u.disabled=false;u.textContent='ยกเลิกไม่สำเร็จ: '+errMsg(err)}});
+function renderRecent(){const b=B[booth-1];$('recentTitle').textContent=`เช็กล่าสุดที่ซุ้ม ${b.n}`;
+ const r=Object.values(S).filter(c=>c.booth===booth).sort((x,y)=>y.at-x.at).slice(0,10);
+ $('recent').innerHTML=r.length?r.map(c=>`<li><span><b>${esc(c.code)}</b> ${esc(P[c.code]?.name||'')}<br><span class="mute" style="font-size:14px">${esc(String(c.learn).slice(0,80))}</span></span><span class="mute">${tm(c.at)}</span></li>`).join(''):'<li class="mute">ยังไม่มีใครเช็กที่ซุ้มนี้</li>'}
+
+/* ---------- register ---------- */
+const nextCode=()=>{let m=0;for(const k in P)m=Math.max(m,+k||0);return pad(m+1)};
+$('regForm').addEventListener('submit',async e=>{e.preventDefault();const msg=$('regMsg'),name=$('rname').value.trim(),btn=e.target.querySelector('button');
+ if(!name){msg.innerHTML='<p class="err">กรอกชื่อก่อน</p>';return}
+ btn.disabled=true;msg.innerHTML='<p class="mute">กำลังบันทึก…</p>';
+ try{const r=await call('register',pin,name,$('rorg').value.trim(),pad($('rcode').value),me);setData(r.data);
+  msg.innerHTML=`<p class="okmsg">ลงทะเบียนแล้ว</p><div class="big">${esc(r.code)}</div><p>${esc(name)} · เขียนเลขนี้บนบัตรพาสปอร์ต</p>`;
+  $('rname').value='';$('rorg').value='';$('rcode').value='';$('rname').focus()}
+ catch(err){msg.innerHTML=`<p class="err">${esc(errMsg(err))}</p>`}
+ btn.disabled=false});
+function renderReg(){const r=Object.values(P).sort((a,b)=>b.at-a.at).slice(0,10);$('rcode').placeholder='ถัดไป: '+nextCode();
+ $('regList').innerHTML=r.length?r.map(p=>`<li><span><b>${esc(p.code)}</b> ${esc(p.name)}<br><span class="mute" style="font-size:14px">${esc(p.org||'')}</span></span><span class="mute">${tm(p.at)}</span></li>`).join(''):'<li class="mute">ยังไม่มีผู้ลงทะเบียน</li>'}
+
+/* ---------- board ---------- */
+function renderBoard(){const ps=Object.values(P),gs=ps.map(p=>({p,g:prog(p.code)})),any=gs.filter(x=>x.g.n>0).length,tix=gs.reduce((a,x)=>a+x.g.n,0),full=gs.filter(x=>x.g.n===5).length,cnt=B.map((b,i)=>gs.filter(x=>x.g.s[i]).length);
+ $('boardTitle').textContent=ps.length?`มีสิทธิ์ลุ้นรางวัล ${any} คน รวม ${tix} สิทธิ์`:'ภาพรวม';
+ $('stats').innerHTML=[['ลงทะเบียน',ps.length],['สิทธิ์ลุ้นรางวัลทั้งหมด',tix,'hi'],['มีสิทธิ์ (เข้าอย่างน้อย 1 ซุ้ม)',any],['ครบ 5 ซุ้ม',full],['ได้รางวัลแล้ว',Object.values(W).filter(w=>!w.void).length]].map(([l,n,c])=>`<div class="stat ${c||''}"><div class="n">${n}</div>${l}</div>`).join('');
+ const mx=Math.max(1,ps.length);$('bars').innerHTML=B.map((b,i)=>`<div class="bar" style="--c:${b.c}"><span>ซุ้ม ${b.n}</span><span class="t"><i style="width:${cnt[i]/mx*100}%"></i></span><b>${cnt[i]}</b></div>`).join('');
+ const q=$('q').value.trim().toLowerCase(),f=$('flt').value,ok={all:()=>1,any:n=>n>0,done:n=>n===5,none:n=>!n};
+ const rows=gs.filter(({p,g})=>ok[f](g.n)&&(!q||(p.code+' '+p.name+' '+(p.org||'')).toLowerCase().includes(q))).sort((a,b)=>a.p.code.localeCompare(b.p.code));
+ $('ptable').tBodies[0].innerHTML=rows.length?rows.map(({p,g})=>`<tr><td><b>${esc(p.code)}</b></td><td>${esc(p.name)}</td><td>${esc(p.org||'')}</td><td>${dots(g.s)}</td><td>${g.n?`<b>${g.n} สิทธิ์</b>`:'<span class="mute">ยังไม่เข้าซุ้ม</span>'}</td></tr>`).join(''):`<tr><td colspan="5" class="mute">${ps.length?'ไม่พบผู้เข้าร่วมที่ตรงกับการค้นหา':'ยังไม่มีผู้ลงทะเบียน'}</td></tr>`;
+ renderFb()}
+$('q').addEventListener('input',renderBoard);$('flt').addEventListener('change',renderBoard);
+function renderFb(){const v=+$('fbBooth').value,r=Object.values(S).filter(s=>!v||s.booth===v).sort((a,b)=>a.booth-b.booth||a.at-b.at);$('fbCount').textContent=`${r.length} รายการ`;
+ $('fbList').innerHTML=r.length?r.map(s=>{const u=purl(s);return `<li class="fb" style="--c:${B[s.booth-1]?.c}">${u?`<a href="${esc(plink(s))}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="ภาพถ่ายซุ้ม ${s.booth} ของ ${esc(s.code)}" loading="lazy"></a>`:'<span class="noimg">📷</span>'}
+  <div><b>ซุ้ม ${s.booth} · ${esc(s.code)} ${esc(P[s.code]?.name||'')}</b><p><b>ความรู้:</b> ${esc(s.learn)}</p><p><b>ข้อเสนอแนะ:</b> ${esc(s.suggest)}</p></div></li>`}).join(''):'<li class="mute">ยังไม่มีความคิดเห็น</li>'}
+$('fbBooth').addEventListener('change',renderFb);
+
+/* ---------- draw ---------- */
+const won=()=>new Set(Object.values(W).filter(w=>!w.void).map(w=>w.code));
+function poolList(){const w=won(),out=[];for(const k in P){if(w.has(k))continue;const n=prog(k).n;for(let i=0;i<n;i++)out.push(k)}return out}
+function renderDraw(){const l=poolList();$('pool').textContent=`ผู้มีสิทธิ์ที่ยังไม่ได้รางวัล ${new Set(l).size} คน · รวม ${l.length} สิทธิ์ (ผ่าน 1 ซุ้ม = 1 สิทธิ์)`;$('drawBtn').disabled=!l.length||rolling;
+ const ws=Object.entries(W).sort((a,b)=>a[1].at-b[1].at);
+ $('winners').innerHTML=ws.length?ws.map(([id,w])=>`<li><span${w.void?' style="text-decoration:line-through;opacity:.6"':''}><b>${esc(w.prize||'รางวัล')}</b><br>${esc(w.code)} · ${esc(P[w.code]?.name||'')}</span>${w.void?'<span class="mute">สละสิทธิ์</span>':`<button type="button" class="ghost" data-void="${esc(id)}">สละสิทธิ์</button>`}</li>`).join(''):'<li class="mute">ยังไม่ได้สุ่ม</li>'}
+let rolling=false;
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+$('drawBtn').addEventListener('click',async()=>{const l=poolList();if(!l.length)return;rolling=true;renderDraw();
+ const st=$('stage'),prize=$('prize').value.trim()||'รางวัล',still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const show=(c,final)=>{st.innerHTML=`<div class="f" style="color:#f1e8f7">${esc(prize)}</div><div class="big">${esc(c)}</div><div class="nm">${esc(P[c]?.name||'')}</div>${final?`<div style="color:#f1e8f7">${esc(P[c]?.org||'')} · ถือ ${prog(c).n} สิทธิ์</div>`:''}`};
+ let res=null,err=null;const req=call('draw',pin,prize,me).then(r=>res=r,e=>err=e);
+ if(!still)for(let i=0;i<26||(!res&&!err);i++){show(l[rnd(l.length)]);await new Promise(r=>setTimeout(r,50+Math.min(i,26)**2*0.35))}
+ await req;
+ if(err){st.innerHTML=`<div class="err" style="color:#ffd9d9">${esc(errMsg(err))}</div>`}else{setData(res.data);show(res.code,true)}
+ rolling=false;renderDraw()});
+$('winners').addEventListener('click',async e=>{const b=e.target.closest('[data-void]');if(!b)return;
+ if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='ยืนยันสละสิทธิ์';b.classList.add('warn');return}
+ b.disabled=true;try{setData(await call('voidWinner',pin,b.dataset.void))}catch(err){b.disabled=false;b.textContent='ไม่สำเร็จ'}});
+
+/* ---------- participant ---------- */
+let meT=0;
+$('meForm').addEventListener('submit',async e=>{e.preventDefault();const code=pad($('meCode').value),o=$('meOut');$('meCode').value=code;$('meCode').blur();meIdle();
+ if(!code){o.innerHTML='';return}
+ o.innerHTML='<p class="mute" style="margin-top:16px">กำลังค้นหา…</p>';
+ try{renderMe(code,await call('lookup',code))}catch(err){o.innerHTML=`<p class="err" style="margin-top:16px">${esc(errMsg(err))}</p>`}});
+function meIdle(){clearTimeout(meT);if(kiosk)meT=setTimeout(()=>{$('meCode').value='';$('meOut').innerHTML=''},40000)}
+['pointerdown','keydown'].forEach(x=>addEventListener(x,meIdle,true));
+function renderMe(code,r){const o=$('meOut');
+ if(!r){o.innerHTML=`<p class="err" style="margin-top:16px">ไม่พบเลข ${esc(code)} ตรวจเลขบนบัตรอีกครั้ง หรือติดต่อโต๊ะลงทะเบียน</p>`;return}
+ const at={};(r.booths||[]).forEach(x=>at[x.booth]=x.at);const n=Object.keys(at).length,left=5-n;
+ o.innerHTML=`<div class="me-card"><div class="tix"><div class="hi">สวัสดีคุณ ${esc(r.name)} · เลข ${esc(r.code)}</div><div class="n">${n}</div><div class="f" style="font-size:22px">สิทธิ์ลุ้นรางวัล</div>
+  <div class="hi">${n===5?'ครบทุกซุ้มแล้ว เก่งมาก!':n?`เข้าอีก ${left} ซุ้ม ได้เพิ่มอีก ${left} สิทธิ์`:'เริ่มเข้าซุ้มแรกได้เลย ซุ้มละ 1 สิทธิ์'}</div></div>
+  <div>${(r.prizes||[]).map(x=>`<div class="won" style="margin-bottom:10px">🎉 ยินดีด้วย! คุณได้ ${esc(x||'รางวัล')}</div>`).join('')}<div class="tiles">${B.map(b=>{const t=at[b.n];return `<div class="tile ${t?'ok':''}" style="--c:${b.c}"><b>ซุ้ม ${b.n} · ${esc(b.name)}</b><span class="mute" style="font-size:14px">${esc(b.t)}</span><div class="st">${t?'✓ ผ่านแล้ว · '+tm(t):'ยังไม่ได้เข้า'}</div></div>`}).join('')}</div></div></div>`}
+
+/* ---------- guide ---------- */
+$('guideCards').innerHTML=B.map(b=>`<article class="card gb" style="--c:${b.c}"><span class="tag">ซุ้มที่ ${b.n} · ${esc(b.t)}</span><h3 style="margin-top:8px;font-size:22px">${esc(b.name)}</h3><p>${esc(b.goal)}</p>
+ <p><b>อุปกรณ์:</b> ${esc(b.mat)}</p><b>ขั้นตอน</b><ol>${b.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+ <b>กิจกรรมให้เลือกทำ</b><ul style="margin:.3em 0;padding-inline-start:1.2em">${b.acts.map(a=>`<li>${esc(a.t)}</li>`).join('')}</ul><b>เงื่อนไขเช็กซุ้ม</b><p style="margin-top:.2em">ทำกิจกรรมอย่างน้อย 1 อย่าง + ภาพถ่ายในซุ้ม + เขียนความรู้ที่ได้รับ + ข้อเสนอแนะ</p></article>`).join('');
+
+
+/* ---------- render all ---------- */
+let rq=0;function all(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;
+ const ae=document.activeElement,typing=dirty||(ae&&$('who').contains(ae)&&ae.tagName==='TEXTAREA');
+ if(!typing)renderWho();renderRecent();renderReg();renderBoard();renderDraw()})}
+renderPick();all();route();
+if(!window.google?.script?.run){$('conn').hidden=false;$('conn').textContent='หน้านี้ต้องเปิดผ่านลิงก์เว็บแอปของ Google Apps Script จึงจะบันทึกข้อมูลได้'}
+else if(!kiosk&&pin)call('getAll',pin).then(d=>{authed=true;setData(d);route()}).catch(()=>{authed=false;route()});
+}
+</script>
+</body>
+</html>
