@@ -12,10 +12,10 @@ let pages='';for(let i=1;i<=N;i+=4){pages+='<section>'+[0,1,2,3].map(j=>i+j<=N?c
 const html=`<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><style>
 @font-face{font-family:S;src:url(data:font/woff2;base64,${b64('sarabun/files/sarabun-thai-400-normal.woff2')})}
 @font-face{font-family:S;font-weight:700;src:url(data:font/woff2;base64,${b64('sarabun/files/sarabun-thai-700-normal.woff2')})}
-@font-face{font-family:M;font-weight:500;src:url(data:font/woff2;base64,${b64('mitr/files/mitr-latin-500-normal.woff2')})}
+@font-face{font-family:M;font-weight:500;src:url(data:font/woff2;base64,${b64('noto-sans-thai-looped/files/noto-sans-thai-looped-latin-600-normal.woff2')})}
 @font-face{font-family:S;src:url(data:font/woff2;base64,${b64('sarabun/files/sarabun-latin-400-normal.woff2')})}
 @font-face{font-family:S;font-weight:700;src:url(data:font/woff2;base64,${b64('sarabun/files/sarabun-latin-700-normal.woff2')})}
-@font-face{font-family:M;font-weight:500;src:url(data:font/woff2;base64,${b64('mitr/files/mitr-thai-500-normal.woff2')})}
+@font-face{font-family:M;font-weight:500;src:url(data:font/woff2;base64,${b64('noto-sans-thai-looped/files/noto-sans-thai-looped-thai-600-normal.woff2')})}
 @page{size:A4;margin:8mm}*{box-sizing:border-box}body{margin:0;font:11pt S,sans-serif;color:#0f1a3d}
 section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:6mm;height:281mm;page-break-after:always}
 .c{min-width:0;overflow:hidden;border:1.2pt dashed #9e76b4;border-radius:5mm;padding:6mm;display:flex;flex-direction:column;gap:3mm}
