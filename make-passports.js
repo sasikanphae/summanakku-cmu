@@ -2,12 +2,12 @@ const fs=require('fs'),{chromium}=require('playwright');
 const F=process.env.FONTS||'node_modules/@fontsource/';const b64=p=>fs.readFileSync(F+p).toString('base64');
 const N=+process.argv[2]||120;
 const booths=[['1','การอ่านและการเขียน','#2563eb'],['2','การคิดสร้างสรรค์','#16a34a'],['3','การคิดอย่างมีวิจารณญาณ','#7c3aed'],['4','การคิดวิเคราะห์','#0d9488']];
-const card=n=>`<div class="c"><div class="top"><div><div class="h">พาสปอร์ต 5 ซุ้มการเรียนรู้</div><div class="s">เข้าให้ครบ 5 ซุ้ม เพื่อลุ้นรางวัลท้ายงาน</div></div><div class="no"><small>เลขที่</small>${String(n).padStart(3,'0')}</div></div>
+const card=n=>`<div class="c"><div class="top"><div><div class="h">พาสปอร์ต 5 ซุ้มการเรียนรู้</div><div class="s">เข้า 1 ซุ้ม = 1 สิทธิ์ลุ้นรางวัล ยิ่งเข้ามากยิ่งมีสิทธิ์มาก</div></div><div class="no"><small>เลขที่</small>${String(n).padStart(3,'0')}</div></div>
 <div class="ln">ชื่อ ..................................................................</div><div class="ln">สังกัด ..............................................................</div>
 <div class="st">${booths.map(([k,t,c])=>`<div class="b" style="--c:${c}"><div class="o"><span>${k}</span></div><div class="t">${t}</div></div>`).join('')}
 <div class="b" style="--c:#a21caf;grid-column:span 2"><div class="o two"><span>5ก</span><span>5ข</span></div><div class="t">การคิดวิพากษ์<br>ตั้งปัญหา · แก้ไขปัญหา</div></div></div>
 <div class="ln w">คำลับ 5 ซุ้ม: ............ / ............ / ............ / ............ / ............</div>
-<div class="ft">ยื่นบัตรนี้ให้เจ้าหน้าที่ทุกครั้งที่ทำกิจกรรมเสร็จ</div></div>`;
+<div class="ft">ทุกซุ้ม: ทำกิจกรรม · ถ่ายภาพในซุ้ม · ส่งความรู้ที่ได้รับและข้อเสนอแนะ แล้วยื่นบัตรให้เจ้าหน้าที่</div></div>`;
 let pages='';for(let i=1;i<=N;i+=4){pages+='<section>'+[0,1,2,3].map(j=>i+j<=N?card(i+j):'<div></div>').join('')+'</section>'}
 const html=`<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><style>
 @font-face{font-family:S;src:url(data:font/woff2;base64,${b64('sarabun/files/sarabun-thai-400-normal.woff2')})}
