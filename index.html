@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>พาสปอร์ต 5 ซุ้มการเรียนรู้</title>
+<meta name="claude:search" content="ระบบเช็กอินซุ้มกิจกรรม 5 ซุ้มสำหรับงานสัมมนา เจ้าหน้าที่ซุ้มกรอกเลขพาสปอร์ตของผู้เข้าร่วม บันทึกว่าทำกิจกรรมอะไรและผลงานคืออะไร แล้วประทับตราดิจิทัล มีหน้าลงทะเบียน ภาพรวมความคืบหน้า สุ่มรางวัลจากผู้ที่ครบ 5 ซุ้ม และคู่มือกิจกรรมของแต่ละซุ้ม เหมือนสแตมป์แรลลี่หรือบัตรสะสมตรา">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f6ff,#0b1230);--card:light-dark(#ffffff,#141d45);--ink:light-dark(#0f1a3d,#e9edff);--mute:light-dark(#55608a,#a4aed6);--line:light-dark(#dbe2f5,#2a3670);--navy:#1c3486;--sun:#ffd23f;--ok:#15803d;--bad:#c0262d;
+--b1:#2563eb;--b2:#16a34a;--b3:#7c3aed;--b4:#0d9488;--b5:#a21caf}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,"Noto Sans Thai",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,.f{font-family:Mitr,Sarabun,sans-serif;font-weight:500;line-height:1.2;margin:0}
+h1{font-size:clamp(26px,5vw,42px)}h2{font-size:clamp(22px,3.6vw,30px)}h3{font-size:20px}
+p{margin:.4em 0}
+header{background:var(--navy);color:#fff;padding:22px 16px 0}
+.wrap{max-width:1180px;margin:0 auto}
+.hd{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.hd p{color:#c9d4ff;margin:6px 0 0;max-width:60ch}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 16px Mitr,sans-serif;color:#fff;border:2px solid #ffffff55}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:18px}
+nav a{flex:none;color:#dfe6ff;text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font:500 16px Mitr,sans-serif}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+main{padding:22px 16px 60px}
+section[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.grid{display:grid;gap:16px}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:light-dark(#fbfcff,#0f1738);color:var(--ink);min-height:46px}
+textarea{min-height:70px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button{font:500 16px Mitr,Sarabun,sans-serif;min-height:46px;padding:10px 18px;border-radius:12px;border:0;background:var(--navy);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button.warn{background:var(--bad)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.row>*{flex:1 1 160px}
+.row>button{flex:0 0 auto}
+.booths{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.booths button{background:var(--card);color:var(--ink);border:2px solid var(--line);padding:10px 6px;display:grid;gap:2px;justify-items:center;line-height:1.2;font-size:14px}
+.booths button b{font-size:22px;color:var(--c)}
+.booths button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.booths button[aria-pressed=true] b{color:#fff}
+@media(max-width:560px){.booths button small{display:none}}
+.big{font:600 clamp(40px,9vw,64px)/1 Mitr,sans-serif;letter-spacing:.04em}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 14px Mitr,sans-serif;border:2px dashed var(--line);color:var(--mute)}
+.dot.on{background:var(--c);border:2px solid var(--c);color:#fff}
+.dot.half{border:2px solid var(--c);color:var(--c)}
+.act{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.act.done{border-color:var(--ok);background:light-dark(#f0fbf3,#0f2a1d)}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:light-dark(#eef1fb,#232d63);color:var(--mute)}
+.tag.req{background:var(--sun);color:#3b2a00}
+.okmsg{color:var(--ok);font-weight:700}.err{color:var(--bad);font-weight:700}
+.mute{color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.stat .n{font:600 44px/1 Mitr,sans-serif}
+.stat.hi{background:var(--sun);color:#2c2100;border-color:var(--sun)}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:8px 0}
+.bar i{display:block;height:22px;border-radius:8px;background:var(--c)}
+.bar .t{background:light-dark(#e8ecf8,#1d2758);border-radius:8px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font:500 15px Mitr,sans-serif;color:var(--mute)}
+.stage{background:var(--navy);color:#fff;border-radius:22px;padding:28px 18px;text-align:center;min-height:250px;display:grid;place-items:center;align-content:center;gap:8px}
+.stage .big{color:var(--sun)}
+.stage .nm{font:500 clamp(22px,4vw,34px) Mitr,sans-serif}
+.list{list-style:none;padding:0;margin:8px 0 0}
+.list li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.gb{border-top:8px solid var(--c)}
+.gb h3{color:var(--c)}
+.gb ol{padding-inline-start:1.3em;margin:.4em 0}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:s}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 14px 58px;position:relative}
+.flow div::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:600 16px Mitr,sans-serif}
+.note{background:light-dark(#fff8db,#2d2709);border:1px solid light-dark(#f2d76b,#5a4b10);border-radius:14px;padding:12px 14px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:400;margin:10px 0}
+.chk input{width:22px;height:22px;min-height:0}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="hd">
+   <div>
+    <h1>พาสปอร์ต 5 ซุ้มการเรียนรู้</h1>
+    <p>เจ้าหน้าที่ซุ้มบันทึกว่าใครมาจริง ทำกิจกรรมอะไร ได้ผลงานอะไร ผู้ที่ครบทั้ง 5 ซุ้มจะมีชื่อเข้าสุ่มรางวัลท้ายงาน</p>
+   </div>
+   <div class="chips" aria-hidden="true">
+    <span style="background:var(--b1)">1</span><span style="background:var(--b2)">2</span><span style="background:var(--b3)">3</span><span style="background:var(--b4)">4</span><span style="background:var(--b5)">5</span>
+   </div>
+  </div>
+  <nav aria-label="เมนู">
+   <a href="#stamp">ประทับตรา</a>
+   <a href="#register">ลงทะเบียน</a>
+   <a href="#board">ภาพรวม</a>
+   <a href="#draw">สุ่มรางวัล</a>
+   <a href="#guide">คู่มือกิจกรรมซุ้ม</a>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+ <p id="conn" class="note" hidden></p>
+
+ <!-- STAMP -->
+ <section id="v-stamp">
+  <h2>ประทับตราที่ซุ้ม</h2>
+  <p class="mute">เลือกซุ้มของคุณครั้งเดียว ระบบจะจำไว้ในเครื่องนี้ จากนั้นกรอกเลขบนพาสปอร์ตของผู้เข้าร่วม</p>
+  <div class="booths" id="boothPick" role="group" aria-label="เลือกซุ้ม"></div>
+  <div class="grid two" style="margin-top:16px">
+   <div class="card">
+    <form id="findForm" class="row">
+     <div><label for="code">เลขพาสปอร์ต</label><input id="code" inputmode="numeric" autocomplete="off" placeholder="เช่น 007"></div>
+     <button type="submit">ค้นหา</button>
+    </form>
+    <div id="who"></div>
+   </div>
+   <div class="card">
+    <h3 id="recentTitle">ประทับล่าสุดที่ซุ้มนี้</h3>
+    <ul class="list" id="recent"></ul>
+   </div>
+  </div>
+ </section>
+
+ <!-- REGISTER -->
+ <section id="v-register" hidden>
+  <h2>ลงทะเบียนผู้เข้าร่วม</h2>
+  <p class="mute">ให้ผู้เข้าร่วมรับบัตรพาสปอร์ตกระดาษ แล้วกรอกเลขบนบัตรลงช่องด้านล่าง (ระบบเสนอเลขถัดไปให้)</p>
+  <div class="grid two">
+   <form class="card" id="regForm">
+    <label for="rname">ชื่อ–นามสกุล</label><input id="rname" required autocomplete="off">
+    <label for="rorg">สังกัด / มหาวิทยาลัย</label><input id="rorg" autocomplete="off">
+    <label for="rcode">เลขพาสปอร์ต</label><input id="rcode" inputmode="numeric" autocomplete="off">
+    <p class="mute" style="font-size:14px">ว่างไว้ได้ ระบบจะใช้เลขถัดไปที่ยังไม่มีคนใช้</p>
+    <button type="submit" style="margin-top:8px;width:100%">ลงทะเบียน</button>
+    <div id="regMsg" style="margin-top:12px"></div>
+   </form>
+   <div class="card"><h3>ลงทะเบียนล่าสุด</h3><ul class="list" id="regList"></ul></div>
+  </div>
+ </section>
+
+ <!-- BOARD -->
+ <section id="v-board" hidden>
+  <h2 id="boardTitle">ภาพรวม</h2>
+  <div class="stats" id="stats" style="margin-top:14px"></div>
+  <div class="grid two" style="margin-top:16px">
+   <div class="card"><h3>จำนวนคนที่ผ่านแต่ละซุ้ม</h3><div id="bars"></div></div>
+   <div class="card">
+    <h3>ค้นหาผู้เข้าร่วม</h3>
+    <label for="q">ชื่อ สังกัด หรือเลขพาสปอร์ต</label><input id="q" type="search" autocomplete="off">
+    <label for="flt">แสดง</label>
+    <select id="flt"><option value="all">ทุกคน</option><option value="done">ครบ 5 ซุ้มแล้ว</option><option value="todo">ยังไม่ครบ</option></select>
+   </div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="scroll"><table class="stack" id="ptable"><thead><tr><th>เลข</th><th>ชื่อ</th><th>สังกัด</th><th>ซุ้มที่ผ่าน</th><th>สถานะ</th></tr></thead><tbody></tbody></table></div></div>
+ </section>
+
+ <!-- DRAW -->
+ <section id="v-draw" hidden>
+  <h2>สุ่มรางวัล</h2>
+  <div class="grid two" style="margin-top:14px">
+   <div>
+    <div class="stage" id="stage" aria-live="polite"><div class="mute" style="color:#c9d4ff">กดปุ่มสุ่มเพื่อเริ่ม</div></div>
+    <div class="card" style="margin-top:14px">
+     <div class="row">
+      <div><label for="prize">ชื่อรางวัล</label><input id="prize" placeholder="เช่น รางวัลที่ 1 บัตรของขวัญ" autocomplete="off"></div>
+      <button id="drawBtn" type="button">สุ่มเลย</button>
+     </div>
+     <label class="chk"><input type="checkbox" id="bonusTix"> นับกิจกรรมโบนัสเป็นสิทธิ์เพิ่ม (1 โบนัส = 1 สิทธิ์)</label>
+     <p class="mute" id="pool" style="font-size:15px"></p>
+    </div>
+   </div>
+   <div class="card"><h3>ผู้โชคดี</h3><p class="mute" style="font-size:15px">ถ้าผู้โชคดีไม่อยู่ในงาน กด "สละสิทธิ์" แล้วสุ่มใหม่ได้ คนที่ได้รางวัลแล้วจะไม่ถูกสุ่มซ้ำ</p><ul class="list" id="winners"></ul></div>
+  </div>
+ </section>
+
+ <!-- GUIDE -->
+ <section id="v-guide" hidden>
+  <h2>ลำดับกิจกรรมในวันงาน</h2>
+  <div class="flow" style="margin-top:14px">
+   <div><b class="f">ลงทะเบียน</b><br>รับบัตรพาสปอร์ตที่มีเลขประจำตัว เจ้าหน้าที่บันทึกชื่อและสังกัด</div>
+   <div><b class="f">เข้าซุ้มตามลำดับไหนก็ได้</b><br>ทำกิจกรรมหลักของซุ้มประมาณ 7–10 นาที ใครมีเวลาเหลือทำโบนัสต่อได้</div>
+   <div><b class="f">เจ้าหน้าที่ประทับตรา</b><br>กรอกเลขพาสปอร์ต ถามชื่อเพื่อยืนยันตัว แล้วบันทึกผลงานที่ผู้เข้าร่วมทำจริง จากนั้นปั๊มตราบนบัตรกระดาษ</div>
+   <div><b class="f">ครบ 5 ซุ้ม</b><br>ซุ้ม 5 ต้องผ่านทั้งจุดตั้งปัญหาและจุดแก้ไขปัญหา ระบบจะใส่ชื่อในรายชื่อสุ่มให้เอง</div>
+   <div><b class="f">สุ่มรางวัล</b><br>เปิดแท็บสุ่มรางวัลขึ้นจอใหญ่ แล้วสุ่มทีละรางวัล</div>
+  </div>
+  <p class="note" style="margin-top:16px"><b>ทำไมถึงเชื่อได้ว่ามาจริง:</b> ตราจะถูกบันทึกได้จากเครื่องของเจ้าหน้าที่เท่านั้น และทุกตราต้องมี "ผลงาน" ที่ผู้เข้าร่วมทำ เช่น พาดหัวที่เขียน หรือทางเลือกที่ตัดสินใจ ระบบเก็บด้วยว่าใครประทับและประทับเวลาไหน</p>
+  <h2 style="margin-top:28px">กิจกรรมในแต่ละซุ้ม</h2>
+  <div class="grid" id="guideCards" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))"></div>
+  <h2 style="margin-top:28px">ไอเดียเสริมให้งานสนุกขึ้น</h2>
+  <div class="grid" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+   <div class="card"><h3>คำลับ 5 ซุ้ม</h3><p>แต่ละซุ้มมอบคำลับ 1 คำ คือ <b>อ่านเป็น · คิดใหม่ · ตรองก่อน · แยกแยะ · กล้าแย้ง</b> ผู้เข้าร่วมเขียนคำครบ 5 คำบนบัตรแล้วอ่านออกเสียงตอนรับรางวัล</p></div>
+   <div class="card"><h3>กำแพง "เอาไปใช้ในห้องเรียน"</h3><p>ก่อนสุ่มรางวัล ให้ทุกคนเขียนโพสต์อิท 1 แผ่นว่าจะนำกิจกรรมซุ้มไหนไปใช้กับนักเรียนอย่างไร แล้วใช้เป็นหัวข้อเปิดวงเสวนา</p></div>
+   <div class="card"><h3>การ์ดนำกลับบ้าน</h3><p>แต่ละซุ้มแจกการ์ดเล็กสรุปขั้นตอนกิจกรรม พร้อมโจทย์ตัวอย่าง 3 ข้อ ผู้เข้าร่วมเก็บไปใช้สอนได้ทันที</p></div>
+   <div class="card"><h3>มุมถ่ายรูป</h3><p>ถ่ายรูปกับผลงานที่ซุ้ม 2 หรือกำแพงพาดหัวซุ้ม 1 เป็นหลักฐานเพิ่มเติม และใช้ทำสรุปงานได้</p></div>
+  </div>
+ </section>
+</main>
+
+<script>
+{
+const B=[
+ {n:1,c:'var(--b1)',t:'การอ่านและการเขียน',name:'อ่านสั้น เขียนคม',goal:'ฝึกจับใจความสำคัญและเขียนสื่อสารให้กระชับ',
+  mat:'การ์ดเรื่องสั้น/ข่าวสั้น 10 แบบ (ยาว 5–7 บรรทัด), โพสต์อิท, บอร์ด "กำแพงพาดหัว", บัตรคำที่มักเขียนผิด',
+  steps:['จับการ์ด 1 ใบ อ่านภายใน 1 นาที','ขีดเส้นใต้คำสำคัญ 3 คำ','เขียน "พาดหัว" สรุปเรื่องไม่เกิน 15 คำลงโพสต์อิท','ติดบนกำแพงพาดหัว แล้วเล่าให้เจ้าหน้าที่ฟังว่าทำไมเลือกคำนี้'],
+  acts:[{id:'b1m',req:1,t:'อ่านการ์ดแล้วเขียนพาดหัว',p:'พาดหัวที่เขียน'},{id:'b1x',t:'โบนัส: สะกดคำที่มักเขียนผิด 10 คำใน 1 นาที',p:'คะแนน เช่น 8/10'}]},
+ {n:2,c:'var(--b2)',t:'การคิดสร้างสรรค์',name:'ของธรรมดา ภารกิจไม่ธรรมดา',goal:'คิดได้หลากหลาย แล้วเปลี่ยนความคิดเป็นผลงานที่จับต้องได้',
+  mat:'กล่องวัสดุ (แก้วกระดาษ คลิป หนังยาง ไม้ไอศกรีม กระดาษสี เทปกาว), การ์ดโจทย์สถานการณ์ เช่น "ออกแบบที่คั่นหนังสือที่ช่วยให้เด็กจำคำศัพท์"',
+  steps:['จับการ์ดโจทย์ 1 ใบ','คิดไอเดียให้ได้มากที่สุดใน 2 นาที เน้นจำนวน ห้ามตัดสินว่าดีหรือไม่ดี','เลือก 1 ไอเดีย สร้างต้นแบบจากวัสดุ 3 ชิ้นภายใน 4 นาที','ตั้งชื่อผลงานและอธิบายใน 1 ประโยค'],
+  acts:[{id:'b2m',req:1,t:'คิดไอเดียแล้วสร้างต้นแบบ',p:'ชื่อผลงาน และจำนวนไอเดียที่คิดได้'},{id:'b2x',t:'โบนัส: ต่อเติมเส้นปริศนาเป็นภาพแล้วตั้งชื่อ',p:'ชื่อภาพ'}]},
+ {n:3,c:'var(--b3)',t:'การคิดอย่างมีวิจารณญาณ',name:'จริงหรือมั่ว? นักสืบข้อมูล',goal:'ตรวจสอบข้อเท็จจริงและหาหลักฐานก่อนเชื่อหรือก่อนแชร์',
+  mat:'การ์ดพาดหัวข่าว/โพสต์โซเชียล 12 ใบ (จริง ปลอม และจริงครึ่งเดียว), มือถือหรือแท็บเล็ตสำหรับค้นข้อมูล, ป้าย 3 ช่อง: จริง / ไม่จริง / ยังสรุปไม่ได้',
+  steps:['รับการ์ด 3 ใบ','ตรวจด้วยคำถาม: ใครพูด เมื่อไร ที่ไหน มีหลักฐานอะไร','วางการ์ดลงช่องพร้อมเหตุผลสั้น ๆ 1 ประโยค','เจ้าหน้าที่เฉลย แล้วชวนคุยถึงข้อดีและข้อเสียของการแชร์ต่อ'],
+  acts:[{id:'b3m',req:1,t:'ตรวจข่าว 3 ใบพร้อมเหตุผล',p:'คะแนน x/3 และเหตุผลที่ดีที่สุด'},{id:'b3x',t:'โบนัส: แยกข้อเท็จจริงกับความคิดเห็น 6 ประโยค',p:'คะแนน เช่น 5/6'}]},
+ {n:4,c:'var(--b4)',t:'การคิดวิเคราะห์',name:'อ่านเป็น คิดเป็น แก้ปัญหาเป็น',goal:'อ่านจับใจความ แยกเหตุและผล แล้วแก้ปัญหาอย่างมีเหตุผล',
+  mat:'กรณีศึกษาสั้นตัดเป็นแถบ 6 ชิ้น, แผ่นผังก้างปลา (ปัญหา–สาเหตุ), ปากกาเมจิก',
+  steps:['เรียงแถบเรื่องให้ถูกลำดับ','ระบุว่าใคร ทำอะไร และทำไม','เติมผังก้างปลา: ปัญหาหลักคืออะไร สาเหตุ 3 ข้อ','เสนอทางแก้ 1 ข้อพร้อมเหตุผล'],
+  acts:[{id:'b4m',req:1,t:'เรียงเรื่องและทำผังก้างปลา',p:'ปัญหาหลักที่ระบุ และทางแก้'},{id:'b4x',t:'โบนัส: ปริศนาตรรกะ 1 ข้อ',p:'คำตอบ'}]},
+ {n:5,c:'var(--b5)',t:'การคิดวิพากษ์',name:'ศาลความคิด',goal:'ตั้งคำถามให้ตรงประเด็น ชั่งน้ำหนักทางเลือก และตัดสินใจอย่างมีเหตุผล',
+  mat:'การ์ดสถานการณ์ เช่น "นักเรียนครึ่งห้องไม่ส่งงานอ่าน" หรือ "ข่าวลือเรื่องยกเลิกกีฬาสี", ข้อมูลประกอบที่บางชิ้นน่าเชื่อถือ บางชิ้นไม่, ตารางชั่งน้ำหนักทางเลือก',
+  steps:['จุดตั้งปัญหา: อ่านสถานการณ์ ตั้งคำถาม 3 ข้อ ตรวจว่าข้อมูลชิ้นไหนเชื่อได้ แล้วสรุปประเด็นปัญหาที่แท้จริง 1 ข้อ','จุดแก้ไขปัญหา: เสนอทางเลือก 2 ทาง กรอกข้อดี ข้อเสีย ผลกระทบ และความเป็นไปได้ (1–5)','เจ้าหน้าที่รับบท "ฝ่ายค้าน" แย้ง 1 ข้อ ผู้เข้าร่วมโต้กลับ','ตัดสินใจเลือก 1 ทางพร้อมเหตุผล'],
+  acts:[{id:'b5a',req:1,t:'กลุ่มตั้งปัญหา: สรุปประเด็นปัญหา',p:'ประเด็นปัญหาที่ตั้ง'},{id:'b5b',req:1,t:'กลุ่มแก้ไขปัญหา: เลือกทางแก้',p:'ทางเลือกที่ตัดสินใจ และเหตุผล'}]}
+];
+const ACT={};B.forEach(b=>b.acts.forEach(a=>ACT[a.id]={...a,b:b.n}));
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=s=>{s=String(s||'').replace(/\D/g,'');return s?s.padStart(3,'0'):''};
+const tm=t=>new Date(t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+
+let db=null,me='',P={},C={},W={},booth=+store.get('booth')||1,cur='',loaded=false;
+
+/* ---------- routing ---------- */
+const views=['stamp','register','board','draw','guide'];
+function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'stamp';views.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v))}
+addEventListener('hashchange',route);route();
+
+/* ---------- derived ---------- */
+function prog(code){const done={};let bonus=0;for(const k in C){const c=C[k];if(c.code!==code)continue;done[c.act]=c;if(!ACT[c.act]?.req)bonus++}
+ const booths=B.map(b=>{const req=b.acts.filter(a=>a.req),got=req.filter(a=>done[a.id]).length;return got===req.length?2:got?1:0});
+ return {done,booths,n:booths.filter(x=>x===2).length,bonus}}
+const dots=bs=>'<span class="dots">'+B.map((b,i)=>`<span class="dot ${bs[i]===2?'on':bs[i]?'half':''}" style="--c:${b.c}" title="ซุ้ม ${b.n}">${b.n}</span>`).join('')+'</span>';
+
+/* ---------- booth picker ---------- */
+function renderPick(){$('boothPick').innerHTML=B.map(b=>`<button type="button" style="--c:${b.c}" data-b="${b.n}" aria-pressed="${b.n===booth}"><b>${b.n}</b><small>${esc(b.t)}</small></button>`).join('')}
+$('boothPick').addEventListener('click',e=>{const t=e.target.closest('[data-b]');if(!t)return;booth=+t.dataset.b;store.set('booth',booth);renderPick();renderWho();renderRecent()});
+
+/* ---------- stamp ---------- */
+$('findForm').addEventListener('submit',e=>{e.preventDefault();cur=pad($('code').value);$('code').value=cur;renderWho()});
+function renderWho(){
+ const w=$('who');if(!cur){w.innerHTML='<p class="mute" style="margin-top:14px">กรอกเลขบนพาสปอร์ตแล้วกดค้นหา</p>';return}
+ const p=P[cur];if(!p){w.innerHTML=`<p class="err" style="margin-top:14px">ไม่พบเลข ${esc(cur)} ${loaded?'ให้ผู้เข้าร่วมไปลงทะเบียนก่อน':'(กำลังโหลดข้อมูล)'}</p>`;return}
+ const g=prog(cur),b=B[booth-1];
+ w.innerHTML=`<div style="margin-top:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+  <div class="big">${esc(cur)}</div><div><div class="f" style="font-size:22px">${esc(p.name)}</div><div class="mute">${esc(p.org||'')}</div></div></div>
+  <p class="mute" style="font-size:15px">ถามชื่อผู้เข้าร่วมเพื่อยืนยันว่าตรงกับบัตรก่อนประทับ</p>
+  <div style="margin:8px 0">${dots(g.booths)} <span class="mute">ผ่านแล้ว ${g.n}/5 ซุ้ม</span></div>
+  <h3 style="color:${b.c};margin-top:14px">ซุ้ม ${b.n} · ${esc(b.name)}</h3>`+
+  b.acts.map(a=>{const d=g.done[a.id];return d?`<div class="act done"><span class="tag ${a.req?'req':''}">${a.req?'กิจกรรมหลัก':'โบนัส'}</span> <b>${esc(a.t)}</b>
+   <p>✓ ผลงาน: ${esc(d.proof)}${d.score?' · '+esc(d.score):''}</p><p class="mute" style="font-size:14px">ประทับเวลา ${tm(d.at)} <span data-uid="${esc(d.by)}"></span></p>
+   <button type="button" class="ghost" data-undo="${esc(a.id)}">ยกเลิกตรานี้</button></div>`
+  :`<form class="act" data-act="${esc(a.id)}"><span class="tag ${a.req?'req':''}">${a.req?'กิจกรรมหลัก':'โบนัส'}</span> <b>${esc(a.t)}</b>
+   <label for="pf-${a.id}">${esc(a.p)}</label><textarea id="pf-${a.id}" required></textarea>
+   <button type="submit" style="margin-top:10px;background:${b.c}">ประทับตรา</button> <span class="msg"></span></form>`}).join('');
+ names();
+}
+$('who').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,a=f.dataset.act,v=f.querySelector('textarea').value.trim(),btn=f.querySelector('button'),m=f.querySelector('.msg');
+ if(!v){m.className='msg err';m.textContent='กรอกผลงานก่อน';return}
+ if(!db){m.className='msg err';m.textContent='ยังเชื่อมต่อฐานข้อมูลไม่ได้';return}
+ btn.disabled=true;m.className='msg mute';m.textContent='กำลังบันทึก…';
+ try{await db.doc(`checks/${cur}_${a}`).set({code:cur,booth:ACT[a].b,act:a,proof:v.slice(0,400),at:Date.now(),by:me})}
+ catch(err){btn.disabled=false;m.className='msg err';m.textContent='บันทึกไม่สำเร็จ: บัญชีนี้อาจยังไม่มีสิทธิ์แก้ไข ให้ผู้จัดแชร์สิทธิ์ให้'}});
+$('who').addEventListener('click',async e=>{const u=e.target.closest('[data-undo]');if(!u)return;
+ if(u.dataset.sure!=='1'){u.dataset.sure='1';u.textContent='กดอีกครั้งเพื่อยืนยันการยกเลิก';u.classList.add('warn');return}
+ u.disabled=true;try{await db.doc(`checks/${cur}_${u.dataset.undo}`).delete()}catch{u.disabled=false;u.textContent='ยกเลิกไม่สำเร็จ'}});
+function renderRecent(){const b=B[booth-1];$('recentTitle').textContent=`ประทับล่าสุดที่ซุ้ม ${b.n}`;
+ const r=Object.values(C).filter(c=>c.booth===booth).sort((x,y)=>y.at-x.at).slice(0,10);
+ $('recent').innerHTML=r.length?r.map(c=>`<li><span><b>${esc(c.code)}</b> ${esc(P[c.code]?.name||'')}<br><span class="mute" style="font-size:14px">${esc(ACT[c.act]?.t||c.act)}</span></span><span class="mute">${tm(c.at)}</span></li>`).join(''):'<li class="mute">ยังไม่มีใครประทับที่ซุ้มนี้</li>'}
+
+/* ---------- register ---------- */
+const nextCode=()=>{let m=0;for(const k in P)m=Math.max(m,+k||0);return pad(m+1)};
+$('regForm').addEventListener('submit',async e=>{e.preventDefault();const msg=$('regMsg'),name=$('rname').value.trim();
+ if(!name){msg.innerHTML='<p class="err">กรอกชื่อก่อน</p>';return}
+ if(!db){msg.innerHTML='<p class="err">ยังเชื่อมต่อฐานข้อมูลไม่ได้</p>';return}
+ const given=pad($('rcode').value);let code=given||nextCode();
+ try{for(let i=0;i<30;i++){const s=await db.doc('participants/'+code).get();if(!s.exists)break;
+   if(given){msg.innerHTML=`<p class="err">เลข ${esc(code)} มีคนใช้แล้ว (${esc(s.data().name)})</p>`;return}code=pad(+code+1)}
+  await db.doc('participants/'+code).set({code,name:name.slice(0,120),org:$('rorg').value.trim().slice(0,120),at:Date.now(),by:me});
+  msg.innerHTML=`<p class="okmsg">ลงทะเบียนแล้ว</p><div class="big">${esc(code)}</div><p>${esc(name)} · เขียนเลขนี้บนบัตรพาสปอร์ต</p>`;
+  $('rname').value='';$('rorg').value='';$('rcode').value='';$('rname').focus()}
+ catch{msg.innerHTML='<p class="err">บันทึกไม่สำเร็จ: บัญชีนี้อาจยังไม่มีสิทธิ์แก้ไข</p>'}});
+function renderReg(){const r=Object.values(P).sort((a,b)=>b.at-a.at).slice(0,10);$('rcode').placeholder='ถัดไป: '+nextCode();
+ $('regList').innerHTML=r.length?r.map(p=>`<li><span><b>${esc(p.code)}</b> ${esc(p.name)}<br><span class="mute" style="font-size:14px">${esc(p.org||'')}</span></span><span class="mute">${tm(p.at)}</span></li>`).join(''):'<li class="mute">ยังไม่มีผู้ลงทะเบียน</li>'}
+
+/* ---------- board ---------- */
+function renderBoard(){const ps=Object.values(P),gs=ps.map(p=>({p,g:prog(p.code)})),full=gs.filter(x=>x.g.n===5).length,cnt=B.map((b,i)=>gs.filter(x=>x.g.booths[i]===2).length);
+ $('boardTitle').textContent=ps.length?`ครบ 5 ซุ้มแล้ว ${full} จาก ${ps.length} คน`:'ภาพรวม';
+ $('stats').innerHTML=[['ลงทะเบียน',ps.length],['ครบ 5 ซุ้ม (มีสิทธิ์สุ่ม)',full,'hi'],['ประทับตราทั้งหมด',Object.keys(C).length],['ได้รางวัลแล้ว',Object.keys(W).length]].map(([l,n,c])=>`<div class="stat ${c||''}"><div class="n">${n}</div>${l}</div>`).join('');
+ const mx=Math.max(1,ps.length);$('bars').innerHTML=B.map((b,i)=>`<div class="bar" style="--c:${b.c}"><span>ซุ้ม ${b.n}</span><span class="t"><i style="width:${cnt[i]/mx*100}%"></i></span><b>${cnt[i]}</b></div>`).join('');
+ const q=$('q').value.trim().toLowerCase(),f=$('flt').value;
+ const rows=gs.filter(({p,g})=>(f==='all'||(f==='done')===(g.n===5))&&(!q||(p.code+' '+p.name+' '+(p.org||'')).toLowerCase().includes(q))).sort((a,b)=>a.p.code.localeCompare(b.p.code));
+ $('ptable').tBodies[0].innerHTML=rows.length?rows.map(({p,g})=>`<tr><td><b>${esc(p.code)}</b></td><td>${esc(p.name)}</td><td>${esc(p.org||'')}</td><td>${dots(g.booths)}</td><td>${g.n===5?'<span class="okmsg">ครบแล้ว</span>':g.n+'/5'}${g.bonus?` <span class="tag">โบนัส ${g.bonus}</span>`:''}</td></tr>`).join(''):`<tr><td colspan="5" class="mute">${ps.length?'ไม่พบผู้เข้าร่วมที่ตรงกับการค้นหา':'ยังไม่มีผู้ลงทะเบียน'}</td></tr>`}
+$('q').addEventListener('input',renderBoard);$('flt').addEventListener('change',renderBoard);
+
+/* ---------- draw ---------- */
+const won=()=>new Set(Object.values(W).filter(w=>!w.void).map(w=>w.code));
+function poolList(){const w=won(),bt=$('bonusTix').checked,out=[];for(const k in P){if(w.has(k))continue;const g=prog(k);if(g.n<5)continue;for(let i=0;i<1+(bt?g.bonus:0);i++)out.push(k)}return out}
+function renderDraw(){const l=poolList();$('pool').textContent=`ผู้มีสิทธิ์ที่ยังไม่ได้รางวัล ${new Set(l).size} คน · ${l.length} สิทธิ์`;$('drawBtn').disabled=!l.length||rolling;
+ const ws=Object.entries(W).sort((a,b)=>a[1].at-b[1].at);
+ $('winners').innerHTML=ws.length?ws.map(([id,w])=>`<li><span${w.void?' style="text-decoration:line-through;opacity:.6"':''}><b>${esc(w.prize||'รางวัล')}</b><br>${esc(w.code)} · ${esc(P[w.code]?.name||'')}</span>${w.void?'<span class="mute">สละสิทธิ์</span>':`<button type="button" class="ghost" data-void="${esc(id)}">สละสิทธิ์</button>`}</li>`).join(''):'<li class="mute">ยังไม่ได้สุ่ม</li>'}
+$('bonusTix').addEventListener('change',renderDraw);
+let rolling=false;
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+$('drawBtn').addEventListener('click',async()=>{const l=poolList();if(!l.length||!db)return;rolling=true;renderDraw();
+ const pick=l[rnd(l.length)],st=$('stage'),prize=$('prize').value.trim()||'รางวัล',still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const show=(c,final)=>{st.innerHTML=`<div class="f" style="color:#c9d4ff">${esc(prize)}</div><div class="big">${esc(c)}</div><div class="nm">${esc(P[c]?.name||'')}</div>${final?`<div style="color:#c9d4ff">${esc(P[c]?.org||'')}</div>`:''}`};
+ if(!still){const uniq=[...new Set(l)];for(let i=0;i<26;i++){show(uniq[rnd(uniq.length)]);await new Promise(r=>setTimeout(r,50+i*i*0.35))}}
+ show(pick,true);
+ try{await db.doc('winners/w'+Date.now()+rnd(1000)).set({code:pick,prize,at:Date.now(),by:me})}catch{st.insertAdjacentHTML('beforeend','<div class="err" style="color:#ffb4b4">บันทึกผลไม่สำเร็จ</div>')}
+ rolling=false;renderDraw()});
+$('winners').addEventListener('click',async e=>{const b=e.target.closest('[data-void]');if(!b)return;
+ if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='ยืนยันสละสิทธิ์';b.classList.add('warn');return}
+ const w=W[b.dataset.void];try{await db.doc('winners/'+b.dataset.void).set({...w,void:true})}catch{b.textContent='ไม่สำเร็จ'}});
+
+/* ---------- guide ---------- */
+$('guideCards').innerHTML=B.map(b=>`<article class="card gb" style="--c:${b.c}"><span class="tag">ซุ้มที่ ${b.n} · ${esc(b.t)}</span><h3 style="margin-top:8px;font-size:22px">${esc(b.name)}</h3><p>${esc(b.goal)}</p>
+ <p><b>อุปกรณ์:</b> ${esc(b.mat)}</p><b>ขั้นตอน</b><ol>${b.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+ <b>สิ่งที่เจ้าหน้าที่บันทึกเป็นหลักฐาน</b><ul style="margin:.3em 0;padding-inline-start:1.2em">${b.acts.map(a=>`<li>${a.req?'':'(โบนัส) '}${esc(a.p)}</li>`).join('')}</ul></article>`).join('');
+
+/* ---------- staff names ---------- */
+let U=null;
+async function names(){if(!U)return;const els=[...document.querySelectorAll('[data-uid]')],ids=[...new Set(els.map(e=>e.dataset.uid).filter(Boolean))];if(!ids.length)return;
+ try{const ps=await U.profiles(ids);els.forEach(e=>{const n=ps?.[e.dataset.uid]?.name;e.textContent=n?'โดย '+n:''})}catch{}}
+
+/* ---------- render all ---------- */
+let rq=0;function all(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;
+ const ae=document.activeElement,typing=ae&&$('who').contains(ae)&&ae.tagName==='TEXTAREA';
+ if(!typing)renderWho();renderRecent();renderReg();renderBoard();renderDraw()})}
+renderPick();all();
+
+/* ---------- connect ---------- */
+const conn=$('conn');const say=t=>{conn.hidden=!t;conn.textContent=t||''};
+const timer=setTimeout(()=>{if(!loaded)say('กำลังเชื่อมต่อฐานข้อมูลนานกว่าปกติ ตรวจสอบว่าเข้าสู่ระบบ claude.ai แล้ว และมีอินเทอร์เน็ต')},10000);
+(async()=>{
+ const u=await window.claude?.use?.('user');U=u;try{me=(await u?.id?.())||''}catch{}
+ db=await window.claude?.use?.('db');
+ if(!db){clearTimeout(timer);say('ยังเชื่อมต่อฐานข้อมูลไม่ได้ ต้องเปิดหน้านี้บน claude.ai ขณะเข้าสู่ระบบ และผู้จัดต้องแชร์หน้านี้ให้คุณก่อน');return}
+ const got=new Set(),fin=k=>{got.add(k);if(got.size===3){loaded=true;clearTimeout(timer);say('')}};
+ const sub=(col,setter,k)=>db.collection(col).onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());setter(o);fin(k);all()},()=>{clearTimeout(timer);say('อ่านข้อมูลไม่ได้ บัญชีนี้อาจยังไม่มีสิทธิ์เปิดหน้านี้')});
+ sub('participants',o=>P=o,'p');sub('checks',o=>C=o,'c');sub('winners',o=>W=o,'w');
+})();
+}
+</script>
+</body>
+</html>
